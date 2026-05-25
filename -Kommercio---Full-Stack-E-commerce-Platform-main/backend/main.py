@@ -398,11 +398,7 @@ async def get_product(product_id: int):
         raise HTTPException(status_code=404, detail="Product not found")
     return product[0]
 
-@app.post("/vendor/products")
-async def create_product(
-    product: ProductCreate,
-    current_user: dict = Depends(get_current_user)
-):
+
     if current_user["role"] not in [UserRole.VENDOR, UserRole.ADMIN]:
         raise HTTPException(status_code=403, detail="Not authorized to create products")
     
