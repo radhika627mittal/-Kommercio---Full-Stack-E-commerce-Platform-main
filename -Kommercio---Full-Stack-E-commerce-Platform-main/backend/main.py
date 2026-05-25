@@ -821,10 +821,7 @@ async def update_order_status(
         [status_update.status, order_id]
     )
     
-    if not result:
-        raise HTTPException(status_code=404, detail="Order not found")
-    
-    return {"message": f"Order status updated to {status_update.status}"}
+ _
 
 # This is the entry point for Vercel
 if __name__ == "__main__":
